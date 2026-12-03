@@ -39,6 +39,16 @@ export const TOPICS = Object.freeze({
     id: 'birth-day', min: 1, max: 31, unit: 'day of the month',
     question: 'The day of the month you were born (1 to 31)',
   }),
+  // 8.1 (2026-12-02): days active 60+ minutes in the last 7 (starter: CDC 2023 national YRBS, high school students).
+  'active-days': Object.freeze({
+    id: 'active-days', min: 0, max: 7, unit: 'days',
+    question: 'On how many of the last 7 days were you active for 60 minutes or more?',
+  }),
+  // 8.3 (2026-12-02): minutes spent eating and drinking yesterday (starter: BLS ATUS t110101, ages 15 to 19).
+  'eating-minutes': Object.freeze({
+    id: 'eating-minutes', min: 0, max: 600, unit: 'minutes',
+    question: 'Yesterday, about how many minutes did you spend eating and drinking?',
+  }),
 });
 
 // Tally topics (2026-11-13): a chance-process Investigate pools REAL trials. A student makes many trials, so one device sends a TALLY:
@@ -66,6 +76,9 @@ export const TALLY_TOPICS = Object.freeze({
   's63-spin8': tally('s63-spin8', 'spin', ['1', '2', '3', '4', '5', '6', '7', '8']),              // 6.3: the slice of the eight-slice spinner (Real/Sim redo 2026-11-13)
   's43-sixes3': tally('s43-sixes3', 'round', ['0', '1', '2', '3']),
   's35-cups': tally('s35-cups', 'play', ['Cup 1, red', 'Cup 1, green', 'Cup 2, red', 'Cup 2, green']),   // 3.5 (2026-11-14): a coin picks the cup, then one tile                              // 4.3 (2026-11-14): sixes in one round of three rolls of one die
+  's82-pencilcheck': tally('s82-pencilcheck', 'round', ['Call', 'No call']),                   // 8.2 (2026-12-02): four blind draws, a call on four blues
+  's84-locker-code': tally('s84-locker-code', 'trial', ['Match', 'No match']),                   // 8.4: a fresh practice code matches the locker code
+  's85-cleanup-shuffle': tally('s85-cleanup-shuffle', 'list', ['Separated', 'Together in another order', 'Together in posted order']),   // 8.5: where the three outdoor jobs land
 });
 
 // Record topics (chapters 1 and 2, 2026-11-14; migration 0018; plan: projects/Introduction to Stats/factory/plans/classdata-ch12.md,

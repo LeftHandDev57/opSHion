@@ -10,6 +10,7 @@ const VALUE_TITLES = {
   pulse: 'Resting pulse', height: 'How tall are we?', commute: 'The trip to school',
   's61-rent5': 'Five rent cards', 's62-song': 'One song', 's62-run4': 'Four-song playlist',
   'ready-minutes': 'Getting ready yesterday', 'birth-day': 'The day you were born',
+  'active-days': 'Days with an hour of activity', 'eating-minutes': 'Minutes spent eating yesterday',
 };
 const TALLY_DETAILS = {
   'coin-sim': ['Coin toss lab', 'Toss a fair virtual coin. How close does the class get to half heads?'],
@@ -29,6 +30,9 @@ const TALLY_DETAILS = {
   's43-sixes3': ['Sixes in three rolls', 'Roll one die three times per round. Record how many of the three rolls were sixes.'],
   's45-clock': ['Second-hand readings', 'Observe a real clock’s second hand at the times chosen in the activity. Record which five-second interval contains each reading.'],
   's63-spin8': ['Spinner sample', 'Spin the activity’s eight-slice spinner, labeled 1 to 8. Record the slice for every spin.'],
+  's82-pencilcheck': ['Check a pencil chooser', 'Follow the activity’s pencil bag. Draw four pencils without looking, one round at a time. Record a call when all four are blue, otherwise no call.'],
+  's84-locker-code': ['Locker code', 'Follow the activity’s locker code. Make a fresh practice code each trial and record whether it matches the locker code.'],
+  's85-cleanup-shuffle': ['Shuffle the cleanup list', 'Shuffle the six cleanup jobs, three indoors and three outdoors. Agree on the flag rule first, then record where the three outdoor jobs land on each list.'],
 };
 const RECORD_TITLES = { alphabet: 'Alphabet stopwatch', sleep: 'School-day sleep', anchor: 'A guess after a number', planes: 'Paper-plane distances', trip: 'Getting to school', paidwork: 'Work for pay last week' };
 const scalar = t => ({ ...t, kind: 'value', title: VALUE_TITLES[t.id], label: t.unit, prompt: t.question, source: 'Class data' });

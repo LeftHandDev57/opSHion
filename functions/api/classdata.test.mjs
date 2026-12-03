@@ -37,13 +37,16 @@ const mk = async (env, ip) => J(await call(env, "POST", "/class", { body: {}, ip
 const put = (env, code, topic, value, n, extra = {}) => call(env, "POST", "/value", { body: { code, topic, value, device: dev(n) }, ...extra });
 
 // registry
-assert.deepEqual(Object.keys(TOPICS), ["pulse", "height", "commute", "s61-rent5", "s62-song", "s62-run4", "ready-minutes", "birth-day"]);
+assert.deepEqual(Object.keys(TOPICS), ["pulse", "height", "commute", "s61-rent5", "s62-song", "s62-run4", "ready-minutes", "birth-day", "active-days", "eating-minutes"]);
 // chapter 6 data-set topics (Real/Sim redo 2026-11-13): a student's own result of one round
 assert.deepEqual(["s61-rent5", "s62-song", "s62-run4"].map(k => [TOPICS[k].id, TOPICS[k].min, TOPICS[k].max, TOPICS[k].unit]),
   [["s61-rent5", 650, 3200, "dollars"], ["s62-song", 2, 9, "minutes"], ["s62-run4", 8, 36, "minutes"]]);
 // chapter 7 class-data topics (2026-11-17): 7.1 minutes getting ready, 7.2 the day of the month a student was born
 assert.deepEqual(["ready-minutes", "birth-day"].map(k => [TOPICS[k].id, TOPICS[k].min, TOPICS[k].max, TOPICS[k].unit]),
   [["ready-minutes", 0, 180, "minutes"], ["birth-day", 1, 31, "day of the month"]]);
+// chapter 8 class-data topics (2026-12-02): 8.1 days active an hour or more in the last week, 8.3 minutes spent eating yesterday
+assert.deepEqual(["active-days", "eating-minutes"].map(k => [TOPICS[k].id, TOPICS[k].min, TOPICS[k].max, TOPICS[k].unit]),
+  [["active-days", 0, 7, "days"], ["eating-minutes", 0, 600, "minutes"]]);
 for (const k of Object.keys(TOPICS)) assert.ok(Object.isFrozen(TOPICS[k]), k);
 assert.deepEqual([TOPICS.pulse.min, TOPICS.pulse.max, TOPICS.height.min, TOPICS.height.max, TOPICS.commute.min, TOPICS.commute.max], [40, 140, 120, 220, 0, 180]);
 assert.equal(getTopic("__proto__"), null); assert.equal(getTopic("toString"), null); assert.equal(getTopic(7), null);
@@ -187,7 +190,10 @@ const getT = async (env, code, topic, headers) => J(await call(env, "GET", `/tal
 
 // registry: tally topics are their own namespace, frozen, each with an outcome list
 { const ids = Object.keys(TALLY_TOPICS);
-  assert.deepEqual(ids, ["coin-sim", "coin-real", "s32-toss2", "s32-spin8", "s32-bag-back", "s32-bag-keep", "s33-toss2", "s33-bag-keep", "s34-survey", "s41-dice2", "s42-ring", "s42-die", "s45-clock", "s31-die", "s63-spin8", "s43-sixes3", "s35-cups"]);
+  assert.deepEqual(ids, ["coin-sim", "coin-real", "s32-toss2", "s32-spin8", "s32-bag-back", "s32-bag-keep", "s33-toss2", "s33-bag-keep", "s34-survey", "s41-dice2", "s42-ring", "s42-die", "s45-clock", "s31-die", "s63-spin8", "s43-sixes3", "s35-cups", "s82-pencilcheck", "s84-locker-code", "s85-cleanup-shuffle"]);
+  // chapter 8 chance frames (2026-12-02)
+  assert.deepEqual(["s82-pencilcheck", "s84-locker-code", "s85-cleanup-shuffle"].map(k => [TALLY_TOPICS[k].noun, TALLY_TOPICS[k].outcomes]),
+    [["round", ["Call", "No call"]], ["trial", ["Match", "No match"]], ["list", ["Separated", "Together in another order", "Together in posted order"]]]);
   assert.deepEqual(TALLY_TOPICS["s35-cups"].outcomes, ["Cup 1, red", "Cup 1, green", "Cup 2, red", "Cup 2, green"]); assert.equal(TALLY_TOPICS["s35-cups"].noun, "play");
   assert.deepEqual(TALLY_TOPICS["s63-spin8"].outcomes, ["1", "2", "3", "4", "5", "6", "7", "8"]); assert.equal(TALLY_TOPICS["s63-spin8"].noun, "spin");
   for (const id of ids) {
