@@ -66,6 +66,12 @@ test('every textbook topic is available and assignment reveals only the assigned
   for (const id of [...Object.keys(TOPICS), ...Object.keys(TALLY_TOPICS), ...Object.keys(RECORD_TOPICS), 'pulse-commute', 'height-pulse', 'playlist']) assert.ok(ids.includes(id), id);
   for (const a of catalog) assert.ok(a.title && a.prompt && a.label && a.source, a.id);
   assert.equal(catalog.find(a => a.id === 'anchor').randomize, undefined);
+  // The book's chapter 9 QR links name the activity by its short name; each resolves to exactly one entry, the record topic
+  // the page writes to (before the alias, the app fell back to the first catalog entry).
+  for (const [name, topic] of [['tv-weekend', 's91-tv-weekend'], ['kit-orders', 's92-kit-orders'], ['clip-ramp', 's93-clip-ramp'], ['card-trade', 's94-card-trade']]) {
+    assert.equal(ids.includes(name), false, name + ' is an alias, not a second entry');
+    assert.deepEqual(catalog.filter(a => (a.aliases || []).includes(name)).map(a => a.id), [topic], name);
+  }
   assert.ok(!JSON.stringify(catalog).includes('1,500'));
   assert.ok(!JSON.stringify(catalog).includes('6,000'));
   const { data: { code } } = await call('classdata/class', {});

@@ -36,11 +36,14 @@ const TALLY_DETAILS = {
 };
 const RECORD_TITLES = { alphabet: 'Alphabet stopwatch', sleep: 'School-day sleep', anchor: 'A guess after a number', planes: 'Paper-plane distances', trip: 'Getting to school', paidwork: 'Work for pay last week',
   's91-tv-weekend': 'TV and movie minutes on Saturday or Sunday', 's92-kit-orders': 'Snap-block kit orders', 's93-clip-ramp': 'Binder clips on a ramp', 's94-card-trade': 'Keep a card, trade a card' };
+// The book's chapter 9 pages name their activity by its short name in the student QR link (`activity=tv-weekend`); the
+// record topic, which every write uses, keeps its section-prefixed id. An alias opens the right entry from that link.
+const RECORD_ALIASES = { 's91-tv-weekend': ['tv-weekend'], 's92-kit-orders': ['kit-orders'], 's93-clip-ramp': ['clip-ramp'], 's94-card-trade': ['card-trade'] };
 const scalar = t => ({ ...t, kind: 'value', title: VALUE_TITLES[t.id], label: t.unit, prompt: t.question, source: 'Class data' });
 const CATALOG = [
   ...Object.values(TALLY_TOPICS).slice(0, 2).map(t => ({ ...t, kind: 'tally', title: TALLY_DETAILS[t.id][0], label: t.noun, prompt: TALLY_DETAILS[t.id][1], source: t.id === 'coin-sim' ? 'Simulated' : 'Real observations' })),
   ...Object.values(TOPICS).map(scalar),
-  ...Object.values(RECORD_TOPICS).map(({ randomize, ...t }) => ({ ...t, kind: 'record', title: RECORD_TITLES[t.id], label: t.noun, prompt: t.question, source: 'Class data', randomized: !!randomize })),
+  ...Object.values(RECORD_TOPICS).map(({ randomize, ...t }) => ({ ...t, kind: 'record', title: RECORD_TITLES[t.id], label: t.noun, prompt: t.question, source: 'Class data', randomized: !!randomize, ...(RECORD_ALIASES[t.id] ? { aliases: RECORD_ALIASES[t.id] } : {}) })),
   ...Object.values(TALLY_TOPICS).slice(2).map(t => ({ ...t, kind: 'tally', title: TALLY_DETAILS[t.id][0], label: t.noun, prompt: TALLY_DETAILS[t.id][1], source: 'Real observations' })),
   ...[
     { id: 'pulse-commute', title: 'Pulse and the trip to school', prompt: 'Share your resting pulse and your one-way trip time for the class activity.', topics: ['pulse', 'commute'] },

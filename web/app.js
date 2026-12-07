@@ -238,7 +238,7 @@
     $('start').onclick = function () { create(catalog[0].id); }; $('join-form').onsubmit = join;
     var q = new URLSearchParams(location.search); code = (q.get('code') || '').trim().toUpperCase(); if (!code) return;
     if (!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code)) throw new Error('That class code is not valid. Check the link or enter your teacher’s code.');
-    current = catalog.find(function (a) { return a.id === q.get('activity'); }) || catalog[0];
+    var wanted = q.get('activity'); current = catalog.find(function (a) { return a.id === wanted; }) || catalog.find(function (a) { return (a.aliases || []).indexOf(wanted) >= 0; }) || catalog[0];
     if (locked()) await api(endpoint(code, { id: 'pulse' }));
     result = await readResults(); $('home').hidden = true; $('room').hidden = false;
     $('room-code').textContent = code; $('room-title').textContent = current.title; $('room-prompt').textContent = current.prompt; $('room-source').textContent = current.source.toUpperCase() + ' / ' + current.label.toUpperCase();

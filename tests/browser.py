@@ -135,6 +135,10 @@ try:
         anchor_context = browser.new_context(viewport={'width': 390, 'height': 844})
         contexts.append(anchor_context)
         other = anchor_context.new_page()
+        short = anchor_context.new_page()
+        short.goto(base + '/?code=' + code + '&activity=card-trade')
+        expect(short.locator('#activity-select')).to_have_value('s94-card-trade')   # a chapter 9 QR link opens its own record
+        short.close()
         other.goto(base + '/?code=' + code + '&activity=anchor')
         expect(other.locator('#assigned-prompt')).to_be_visible()
         assert other.locator('#assigned-prompt').inner_text() != assigned_prompt
