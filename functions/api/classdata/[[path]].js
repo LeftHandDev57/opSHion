@@ -374,6 +374,13 @@ async function putRecord(request, env) {
     if (r.error) return err(r.error, 400);
     stored.push({ f, key: storageKey(topic, f), value: r.value });
   }
+  // A topic whose row is one measurement (bookSHelf's IM1 5.1 rectangle, Stats 9.4's card deal) refuses a partial record
+  // here too, so a direct POST cannot put a row on the board that the page would not accept. Other topics keep merging
+  // one field at a time: only a topic that opts in with requireAll is checked.
+  if (topic.requireAll) {
+    const missing = topic.fields.filter(f => !Object.prototype.hasOwnProperty.call(v, f.id)).map(f => f.id);
+    if (missing.length) return err(`${topic.noun} needs every field: ${missing.join(', ')}.`, 400);
+  }
 
   const stop = await recordWriteCharge(request, env, code);
   if (stop) return stop;

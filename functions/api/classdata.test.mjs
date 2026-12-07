@@ -329,12 +329,14 @@ const vals = async (env, q, headers) => J(await call(env, "GET", "/values?" + q,
 const recs = async (env, code, topic, headers) => J(await call(env, "GET", `/records?code=${code}&topic=${topic}`, { headers }));
 
 // registry: one topic per activity, carried across the sections that reuse its pool; chapter 5's three are untouched
-assert.deepEqual(Object.keys(RECORD_TOPICS), ["alphabet", "sleep", "anchor", "planes", "trip", "paidwork"]);
+assert.deepEqual(Object.keys(RECORD_TOPICS), ["alphabet", "sleep", "anchor", "planes", "trip", "paidwork", "s91-tv-weekend", "s92-kit-orders", "s93-clip-ramp", "s94-card-trade"]);
 assert.deepEqual(Object.fromEntries(Object.values(RECORD_TOPICS).map(t => [t.id, t.sections])),
-  { alphabet: ["1.2", "2.2"], sleep: ["1.3", "2.6"], anchor: ["1.4"], planes: ["2.1", "2.3"], trip: ["2.4", "2.5"], paidwork: ["7.3"] });
+  { alphabet: ["1.2", "2.2"], sleep: ["1.3", "2.6"], anchor: ["1.4"], planes: ["2.1", "2.3"], trip: ["2.4", "2.5"], paidwork: ["7.3"],
+    "s91-tv-weekend": ["9.1"], "s92-kit-orders": ["9.2"], "s93-clip-ramp": ["9.3"], "s94-card-trade": ["9.4"] });
 assert.deepEqual(Object.fromEntries(Object.values(RECORD_TOPICS).map(t => [t.id, t.fields.map(f => `${f.id}:${f.kind}`)])), {
   alphabet: ["how:choice", "tries:int", "seconds:decimal"], sleep: ["wakes:choice", "sleepy:choice", "wake:clock", "hours:decimal", "weekend:clock"],
-  anchor: ["trip:choice", "guess:int"], planes: ["metres:decimal"], trip: ["way:choice", "minutes:int"], paidwork: ["worked:choice"] });
+  anchor: ["trip:choice", "guess:int"], planes: ["metres:decimal"], trip: ["way:choice", "minutes:int"], paidwork: ["worked:choice"],
+  "s91-tv-weekend": ["minutes:int"], "s92-kit-orders": ["blocks:int"], "s93-clip-ramp": ["result:choice"], "s94-card-trade": ["first:int", "second:int"] });
 for (const t of Object.values(RECORD_TOPICS)) {
   assert.ok(Object.isFrozen(t) && Object.isFrozen(t.fields) && t.fields.every(Object.isFrozen), t.id);
   assert.equal(getTopic(t.id), null, `${t.id} is not also a chapter 5 topic`);
@@ -472,6 +474,28 @@ assert.equal(getRecordTopic("__proto__"), null); assert.equal(getRecordTopic("pu
   const after = (await vals(env, `code=${code}&topic=commute`)).values;
   assert.equal(after.length, before.length - 1); assert.equal(after.filter(v => v === 30).length, before.filter(v => v === 30).length - 1);
   assert.ok(after.includes(12), "the chapter 5 only value stays");
+}
+
+// Stats chapter 9 (2026-12-07): 9.1-9.3 randomize each arrival into one of two groups and take the answer only after
+// assignment; 9.4 is one paired card deal, so a record without both scores is refused (requireAll).
+{ const env = { DB: d1(), CLASSDATA_CLASS_WRITE_DAILY_LIMIT: "100000" }; const { code } = await mk(env);
+  assert.deepEqual(["s91-tv-weekend", "s92-kit-orders", "s93-clip-ramp"].map(k => RECORD_TOPICS[k].randomize.groups.map(g => g.id)),
+    [["Saturday", "Sunday"], ["Short", "Long"], ["Smooth", "Rough"]]);
+  for (const [topic, values] of [["s91-tv-weekend", { minutes: 90 }], ["s92-kit-orders", { blocks: 11 }], ["s93-clip-ramp", { result: 1 }]]) {
+    assert.equal((await rec(env, code, topic, values, 1)).status, 409, `${topic}: no answer before the group exists`);
+    const g = await J(await assign(env, code, topic, 1));
+    assert.ok(g.ok && (g.group === 0 || g.group === 1), JSON.stringify(g));
+    assert.deepEqual(await J(await rec(env, code, topic, values, 1)), { ok: true, n: 1, group: g.group }, topic);
+  }
+  for (const [values, why] of [[{ minutes: 1441 }, "over a day"], [{ minutes: 30.5 }, "not whole minutes"]])
+    assert.equal((await rec(env, code, "s91-tv-weekend", values, 1)).status, 400, why);
+  assert.equal((await rec(env, code, "s92-kit-orders", { blocks: 2 }, 1)).status, 400, "below the smallest slip");
+  assert.equal((await rec(env, code, "s93-clip-ramp", { result: 2 }, 1)).status, 400, "a landing off the list");
+  for (const partial of [{ first: 12 }, { second: 15 }])
+    assert.equal((await rec(env, code, "s94-card-trade", partial, 2)).status, 400, "a deal needs both scores: " + JSON.stringify(partial));
+  assert.equal(env.DB.db.prepare("SELECT COUNT(*) n FROM class_records WHERE topic = 's94-card-trade'").get().n, 0, "a refused deal made no record");
+  assert.equal((await rec(env, code, "s94-card-trade", { first: 1, second: 15 }, 2)).status, 400, "a score below 2");
+  assert.deepEqual(await J(await rec(env, code, "s94-card-trade", { first: 12, second: 15 }, 2)), { ok: true, n: 1 });
 }
 
 // 1.4: random assignment by the server, in blocks of two per class code

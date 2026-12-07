@@ -160,6 +160,49 @@ export const RECORD_TOPICS = Object.freeze({
       { id: 'worked', kind: 'choice', label: 'Your answer', options: ['no', 'yes'], ordered: false },
     ],
   }),
+  // Chapter 9 (2026-12-07, bookSHelf run c9a1): two-group Investigates. 9.1-9.3 randomize each arrival into one of two groups
+  // and take the answer after assignment; 9.4 is one paired deal, both scores in one record (requireAll).
+  's91-tv-weekend': recordTopic({
+    id: 's91-tv-weekend', sections: ['9.1'], noun: 'viewing answer', linked: true,
+    question: 'How much time did you spend watching TV or movies?',
+    randomize: { groups: [
+      { id: 'Saturday', prompt: 'Think about the most recent Saturday.' },
+      { id: 'Sunday', prompt: 'Think about the most recent Sunday.' },
+    ] },
+    fields: [
+      { id: 'minutes', kind: 'int', label: 'Minutes watching TV or movies as your main activity', unit: 'minutes', min: 0, max: 1440, afterAssign: true },
+    ],
+  }),
+  's92-kit-orders': recordTopic({
+    id: 's92-kit-orders', sections: ['9.2'], noun: 'kit order', linked: true,
+    question: 'Draw one order slip from your assigned kit',
+    randomize: { groups: [
+      { id: 'Short', prompt: 'Draw one Short slip: 4, 6, 8, 10, or 12 blocks. Return it after drawing.' },
+      { id: 'Long', prompt: 'Draw one Long slip: 3, 7, 11, 15, or 19 blocks. Return it after drawing.' },
+    ] },
+    fields: [
+      { id: 'blocks', kind: 'int', label: 'Blocks on your order slip', unit: 'blocks', min: 3, max: 19, afterAssign: true },
+    ],
+  }),
+  's93-clip-ramp': recordTopic({
+    id: 's93-clip-ramp', sections: ['9.3'], noun: 'clip landing', linked: true,
+    question: 'How did the binder clip land?',
+    randomize: { groups: [
+      { id: 'Smooth', prompt: 'Slide your clip down the smooth surface.' },
+      { id: 'Rough', prompt: 'Slide your clip down the rough surface.' },
+    ] },
+    fields: [
+      { id: 'result', kind: 'choice', label: 'Your landing', options: ['Lay flat', 'Stood'], ordered: false, afterAssign: true },
+    ],
+  }),
+  's94-card-trade': recordTopic({
+    id: 's94-card-trade', sections: ['9.4'], noun: 'card deal', linked: true, requireAll: true,
+    question: 'Enter both scores from one card deal',
+    fields: [
+      { id: 'first', kind: 'int', label: 'First score', unit: 'points', min: 2, max: 26 },
+      { id: 'second', kind: 'int', label: 'New score', unit: 'points', min: 2, max: 26 },
+    ],
+  }),
 });
 
 // 31 characters, no I, L or O (they read as 1 and 0).

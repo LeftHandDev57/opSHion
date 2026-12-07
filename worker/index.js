@@ -34,7 +34,8 @@ const TALLY_DETAILS = {
   's84-locker-code': ['Locker code', 'Follow the activity’s locker code. Make a fresh practice code each trial and record whether it matches the locker code.'],
   's85-cleanup-shuffle': ['Shuffle the cleanup list', 'Shuffle the six cleanup jobs, three indoors and three outdoors. Agree on the flag rule first, then record where the three outdoor jobs land on each list.'],
 };
-const RECORD_TITLES = { alphabet: 'Alphabet stopwatch', sleep: 'School-day sleep', anchor: 'A guess after a number', planes: 'Paper-plane distances', trip: 'Getting to school', paidwork: 'Work for pay last week' };
+const RECORD_TITLES = { alphabet: 'Alphabet stopwatch', sleep: 'School-day sleep', anchor: 'A guess after a number', planes: 'Paper-plane distances', trip: 'Getting to school', paidwork: 'Work for pay last week',
+  's91-tv-weekend': 'TV and movie minutes on Saturday or Sunday', 's92-kit-orders': 'Snap-block kit orders', 's93-clip-ramp': 'Binder clips on a ramp', 's94-card-trade': 'Keep a card, trade a card' };
 const scalar = t => ({ ...t, kind: 'value', title: VALUE_TITLES[t.id], label: t.unit, prompt: t.question, source: 'Class data' });
 const CATALOG = [
   ...Object.values(TALLY_TOPICS).slice(0, 2).map(t => ({ ...t, kind: 'tally', title: TALLY_DETAILS[t.id][0], label: t.noun, prompt: TALLY_DETAILS[t.id][1], source: t.id === 'coin-sim' ? 'Simulated' : 'Real observations' })),
