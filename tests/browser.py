@@ -18,7 +18,7 @@ try:
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(base)
-        expect(page.locator('.activity')).to_have_count(43)
+        expect(page.locator('.activity')).to_have_count(49)
         page.locator('#start').click()
         page.locator('#qr svg').wait_for()
         link = page.locator('#share-link').input_value()
@@ -138,6 +138,13 @@ try:
         short = anchor_context.new_page()
         short.goto(base + '/?code=' + code + '&activity=card-trade')
         expect(short.locator('#activity-select')).to_have_value('s94-card-trade')   # a chapter 9 QR link opens its own record
+        for alias, topic in (
+            ('sticker-alignment', 's101-sticker-rounds'), ('tray-lanes', 's102-tray-lanes'),
+            ('key-ring-pairs', 's103-key-rings'), ('pasta-mixes', 's104-pasta-mixes'),
+            ('bookmark-mix', 's105-bookmark-mix'), ('sand-timer', 's106-sand-timer'),
+        ):
+            short.goto(base + '/?code=' + code + '&activity=' + alias)
+            expect(short.locator('#activity-select')).to_have_value(topic)
         short.close()
         other.goto(base + '/?code=' + code + '&activity=anchor')
         expect(other.locator('#assigned-prompt')).to_be_visible()

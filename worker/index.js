@@ -13,6 +13,7 @@ const VALUE_TITLES = {
   'active-days': 'Days with an hour of activity', 'eating-minutes': 'Minutes spent eating yesterday',
 };
 const TALLY_DETAILS = {
+  's102-tray-lanes': ['Tray Lanes', 'Release balls from the marked spot and count stops in each lane.'],
   'coin-sim': ['Coin toss lab', 'Toss a fair virtual coin. How close does the class get to half heads?'],
   'coin-real': ['Real coin tally', 'Toss a real coin. Record each result below, or enter your batch totals.'],
   's31-die': ['Roll a real die', 'Roll a six-sided die. Record the face shown on each roll.'],
@@ -35,16 +36,22 @@ const TALLY_DETAILS = {
   's85-cleanup-shuffle': ['Shuffle the cleanup list', 'Shuffle the six cleanup jobs, three indoors and three outdoors. Agree on the flag rule first, then record where the three outdoor jobs land on each list.'],
 };
 const RECORD_TITLES = { alphabet: 'Alphabet stopwatch', sleep: 'School-day sleep', anchor: 'A guess after a number', planes: 'Paper-plane distances', trip: 'Getting to school', paidwork: 'Work for pay last week',
-  's91-tv-weekend': 'TV and movie minutes on Saturday or Sunday', 's92-kit-orders': 'Snap-block kit orders', 's93-clip-ramp': 'Binder clips on a ramp', 's94-card-trade': 'Keep a card, trade a card' };
+  's91-tv-weekend': 'TV and movie minutes on Saturday or Sunday', 's92-kit-orders': 'Snap-block kit orders', 's93-clip-ramp': 'Binder clips on a ramp', 's94-card-trade': 'Keep a card, trade a card',
+  's101-sticker-rounds': 'Sticker Alignment', 's103-key-rings': 'Does the Key Ring Have a Tag?',
+  's104-pasta-mixes': 'What Shapes Are in the Two Pasta Mixes?', 's105-bookmark-mix': 'Bookmarks From a Mixed Bag',
+  's106-sand-timer': 'Time a Sand Timer' };
 // The book's chapter 9 pages name their activity by its short name in the student QR link (`activity=tv-weekend`); the
 // record topic, which every write uses, keeps its section-prefixed id. An alias opens the right entry from that link.
-const RECORD_ALIASES = { 's91-tv-weekend': ['tv-weekend'], 's92-kit-orders': ['kit-orders'], 's93-clip-ramp': ['clip-ramp'], 's94-card-trade': ['card-trade'] };
+const ACTIVITY_ALIASES = { 's91-tv-weekend': ['tv-weekend'], 's92-kit-orders': ['kit-orders'], 's93-clip-ramp': ['clip-ramp'], 's94-card-trade': ['card-trade'],
+  's101-sticker-rounds': ['sticker-alignment'], 's102-tray-lanes': ['tray-lanes'], 's103-key-rings': ['key-ring-pairs'],
+  's104-pasta-mixes': ['pasta-mixes'], 's105-bookmark-mix': ['bookmark-mix'], 's106-sand-timer': ['sand-timer'] };
+const aliases = id => ACTIVITY_ALIASES[id] ? { aliases: ACTIVITY_ALIASES[id] } : {};
 const scalar = t => ({ ...t, kind: 'value', title: VALUE_TITLES[t.id], label: t.unit, prompt: t.question, source: 'Class data' });
 const CATALOG = [
   ...Object.values(TALLY_TOPICS).slice(0, 2).map(t => ({ ...t, kind: 'tally', title: TALLY_DETAILS[t.id][0], label: t.noun, prompt: TALLY_DETAILS[t.id][1], source: t.id === 'coin-sim' ? 'Simulated' : 'Real observations' })),
   ...Object.values(TOPICS).map(scalar),
-  ...Object.values(RECORD_TOPICS).map(({ randomize, ...t }) => ({ ...t, kind: 'record', title: RECORD_TITLES[t.id], label: t.noun, prompt: t.question, source: 'Class data', randomized: !!randomize, ...(RECORD_ALIASES[t.id] ? { aliases: RECORD_ALIASES[t.id] } : {}) })),
-  ...Object.values(TALLY_TOPICS).slice(2).map(t => ({ ...t, kind: 'tally', title: TALLY_DETAILS[t.id][0], label: t.noun, prompt: TALLY_DETAILS[t.id][1], source: 'Real observations' })),
+  ...Object.values(RECORD_TOPICS).map(({ randomize, ...t }) => ({ ...t, kind: 'record', title: RECORD_TITLES[t.id], label: t.noun, prompt: t.question, source: 'Class data', randomized: !!randomize, ...aliases(t.id) })),
+  ...Object.values(TALLY_TOPICS).slice(2).map(t => ({ ...t, kind: 'tally', title: TALLY_DETAILS[t.id][0], label: t.noun, prompt: TALLY_DETAILS[t.id][1], source: 'Real observations', ...aliases(t.id) })),
   ...[
     { id: 'pulse-commute', title: 'Pulse and the trip to school', prompt: 'Share your resting pulse and your one-way trip time for the class activity.', topics: ['pulse', 'commute'] },
     { id: 'height-pulse', title: 'Height and pulse', prompt: 'Share your height and resting pulse for the class activity.', topics: ['height', 'pulse'] },

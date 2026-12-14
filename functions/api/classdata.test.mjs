@@ -190,7 +190,7 @@ const getT = async (env, code, topic, headers) => J(await call(env, "GET", `/tal
 
 // registry: tally topics are their own namespace, frozen, each with an outcome list
 { const ids = Object.keys(TALLY_TOPICS);
-  assert.deepEqual(ids, ["coin-sim", "coin-real", "s32-toss2", "s32-spin8", "s32-bag-back", "s32-bag-keep", "s33-toss2", "s33-bag-keep", "s34-survey", "s41-dice2", "s42-ring", "s42-die", "s45-clock", "s31-die", "s63-spin8", "s43-sixes3", "s35-cups", "s82-pencilcheck", "s84-locker-code", "s85-cleanup-shuffle"]);
+  assert.deepEqual(ids, ["coin-sim", "coin-real", "s32-toss2", "s32-spin8", "s32-bag-back", "s32-bag-keep", "s33-toss2", "s33-bag-keep", "s34-survey", "s41-dice2", "s42-ring", "s42-die", "s45-clock", "s31-die", "s63-spin8", "s43-sixes3", "s35-cups", "s82-pencilcheck", "s84-locker-code", "s85-cleanup-shuffle", "s102-tray-lanes"]);
   // chapter 8 chance frames (2026-12-02)
   assert.deepEqual(["s82-pencilcheck", "s84-locker-code", "s85-cleanup-shuffle"].map(k => [TALLY_TOPICS[k].noun, TALLY_TOPICS[k].outcomes]),
     [["round", ["Call", "No call"]], ["trial", ["Match", "No match"]], ["list", ["Separated", "Together in another order", "Together in posted order"]]]);
@@ -329,14 +329,19 @@ const vals = async (env, q, headers) => J(await call(env, "GET", "/values?" + q,
 const recs = async (env, code, topic, headers) => J(await call(env, "GET", `/records?code=${code}&topic=${topic}`, { headers }));
 
 // registry: one topic per activity, carried across the sections that reuse its pool; chapter 5's three are untouched
-assert.deepEqual(Object.keys(RECORD_TOPICS), ["alphabet", "sleep", "anchor", "planes", "trip", "paidwork", "s91-tv-weekend", "s92-kit-orders", "s93-clip-ramp", "s94-card-trade"]);
+assert.deepEqual(Object.keys(RECORD_TOPICS), ["alphabet", "sleep", "anchor", "planes", "trip", "paidwork", "s91-tv-weekend", "s92-kit-orders", "s93-clip-ramp", "s94-card-trade",
+  "s101-sticker-rounds", "s103-key-rings", "s104-pasta-mixes", "s105-bookmark-mix", "s106-sand-timer"]);
 assert.deepEqual(Object.fromEntries(Object.values(RECORD_TOPICS).map(t => [t.id, t.sections])),
   { alphabet: ["1.2", "2.2"], sleep: ["1.3", "2.6"], anchor: ["1.4"], planes: ["2.1", "2.3"], trip: ["2.4", "2.5"], paidwork: ["7.3"],
-    "s91-tv-weekend": ["9.1"], "s92-kit-orders": ["9.2"], "s93-clip-ramp": ["9.3"], "s94-card-trade": ["9.4"] });
+    "s91-tv-weekend": ["9.1"], "s92-kit-orders": ["9.2"], "s93-clip-ramp": ["9.3"], "s94-card-trade": ["9.4"],
+    "s101-sticker-rounds": ["10.1"], "s103-key-rings": ["10.3"], "s104-pasta-mixes": ["10.4"], "s105-bookmark-mix": ["10.5"], "s106-sand-timer": ["10.6"] });
 assert.deepEqual(Object.fromEntries(Object.values(RECORD_TOPICS).map(t => [t.id, t.fields.map(f => `${f.id}:${f.kind}`)])), {
   alphabet: ["how:choice", "tries:int", "seconds:decimal"], sleep: ["wakes:choice", "sleepy:choice", "wake:clock", "hours:decimal", "weekend:clock"],
   anchor: ["trip:choice", "guess:int"], planes: ["metres:decimal"], trip: ["way:choice", "minutes:int"], paidwork: ["worked:choice"],
-  "s91-tv-weekend": ["minutes:int"], "s92-kit-orders": ["blocks:int"], "s93-clip-ramp": ["result:choice"], "s94-card-trade": ["first:int", "second:int"] });
+  "s91-tv-weekend": ["minutes:int"], "s92-kit-orders": ["blocks:int"], "s93-clip-ramp": ["result:choice"], "s94-card-trade": ["first:int", "second:int"],
+  "s101-sticker-rounds": ["short1:int", "short2:int", "long1:int", "long2:int", "long3:int", "long4:int", "long5:int", "long6:int"],
+  "s103-key-rings": ["shape:choice", "tag:choice"], "s104-pasta-mixes": ["mix:choice", "shape:choice"],
+  "s105-bookmark-mix": ["edge:choice", "print:choice"], "s106-sand-timer": ["seconds:decimal"] });
 for (const t of Object.values(RECORD_TOPICS)) {
   assert.ok(Object.isFrozen(t) && Object.isFrozen(t.fields) && t.fields.every(Object.isFrozen), t.id);
   assert.equal(getTopic(t.id), null, `${t.id} is not also a chapter 5 topic`);

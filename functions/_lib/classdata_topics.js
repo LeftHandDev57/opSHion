@@ -79,6 +79,7 @@ export const TALLY_TOPICS = Object.freeze({
   's82-pencilcheck': tally('s82-pencilcheck', 'round', ['Call', 'No call']),                   // 8.2 (2026-12-02): four blind draws, a call on four blues
   's84-locker-code': tally('s84-locker-code', 'trial', ['Match', 'No match']),                   // 8.4: a fresh practice code matches the locker code
   's85-cleanup-shuffle': tally('s85-cleanup-shuffle', 'list', ['Separated', 'Together in another order', 'Together in posted order']),   // 8.5: where the three outdoor jobs land
+  's102-tray-lanes': tally('s102-tray-lanes', 'release', ['Left', 'Middle', 'Right']),
 });
 
 // Record topics (chapters 1 and 2, 2026-11-14; migration 0018; plan: projects/Introduction to Stats/factory/plans/classdata-ch12.md,
@@ -201,6 +202,54 @@ export const RECORD_TOPICS = Object.freeze({
     fields: [
       { id: 'first', kind: 'int', label: 'First score', unit: 'points', min: 2, max: 26 },
       { id: 'second', kind: 'int', label: 'New score', unit: 'points', min: 2, max: 26 },
+    ],
+  }),
+
+  // Introductory Statistics Chapter 10 Investigate activities.
+  's101-sticker-rounds': recordTopic({
+    id: 's101-sticker-rounds', sections: ['10.1'], noun: 'pair of rounds', linked: true, requireAll: true,
+    question: 'Enter the slips from one two-miss round and one six-miss round',
+    fields: [
+      { id: 'short1', kind: 'int', label: 'Two-miss slip 1', min: 1, max: 40 },
+      { id: 'short2', kind: 'int', label: 'Two-miss slip 2', min: 1, max: 40 },
+      { id: 'long1', kind: 'int', label: 'Six-miss slip 1', min: 1, max: 40 },
+      { id: 'long2', kind: 'int', label: 'Six-miss slip 2', min: 1, max: 40 },
+      { id: 'long3', kind: 'int', label: 'Six-miss slip 3', min: 1, max: 40 },
+      { id: 'long4', kind: 'int', label: 'Six-miss slip 4', min: 1, max: 40 },
+      { id: 'long5', kind: 'int', label: 'Six-miss slip 5', min: 1, max: 40 },
+      { id: 'long6', kind: 'int', label: 'Six-miss slip 6', min: 1, max: 40 },
+    ],
+  }),
+  's103-key-rings': recordTopic({
+    id: 's103-key-rings', sections: ['10.3'], noun: 'key ring', linked: true, requireAll: true,
+    question: 'Enter the shape and tag on one ring',
+    fields: [
+      { id: 'shape', kind: 'choice', label: 'Shape', options: ['Circle', 'Oval'], ordered: false },
+      { id: 'tag', kind: 'choice', label: 'Tag', options: ['Tagged', 'Untagged'], ordered: false },
+    ],
+  }),
+  's104-pasta-mixes': recordTopic({
+    id: 's104-pasta-mixes', sections: ['10.4'], noun: 'pasta sample', linked: true, requireAll: true,
+    question: 'Enter the source mix and shape of one piece',
+    fields: [
+      { id: 'mix', kind: 'choice', label: 'Mix', options: ['Red mix', 'Green mix'], ordered: false },
+      { id: 'shape', kind: 'choice', label: 'Shape', options: ['Tube', 'Shell', 'Twist'], ordered: false },
+    ],
+  }),
+  's105-bookmark-mix': recordTopic({
+    id: 's105-bookmark-mix', sections: ['10.5'], noun: 'bookmark draw', linked: true, requireAll: true,
+    question: 'Draw one bookmark from the mixed pouch and record its edge and print.',
+    fields: [
+      { id: 'edge', kind: 'choice', label: 'Edge', options: ['Square', 'Rounded'], ordered: false },
+      { id: 'print', kind: 'choice', label: 'Print', options: ['Outline', 'Filled'], ordered: false },
+    ],
+  }),
+  's106-sand-timer': recordTopic({
+    id: 's106-sand-timer', sections: ['10.6'], noun: 'timer reading', requireAll: true,
+    question: 'Time one sand timer from the first falling sand to the last grain.',
+    fields: [
+      { id: 'seconds', kind: 'decimal', places: 1, step: 0.1, min: 1, max: 90,
+        label: 'Time to the nearest tenth', unit: 'seconds' },
     ],
   }),
 });
