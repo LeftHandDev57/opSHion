@@ -149,6 +149,13 @@ try:
         ):
             short.goto(base + '/?code=' + code + '&activity=' + alias)
             expect(short.locator('#activity-select')).to_have_value(topic)
+        short.goto(base + '/?code=' + code + '&activity=three-scoring-decks')
+        expect(short.locator('.record-form')).to_contain_text('Complete every field')
+        short.locator('#field-a').select_option(index=1)
+        assert not short.locator('.record-form').evaluate('form => form.checkValidity()')
+        short.locator('#field-b').select_option(index=1)
+        short.locator('#field-c').select_option(index=1)
+        assert short.locator('.record-form').evaluate('form => form.checkValidity()')
         short.close()
         other.goto(base + '/?code=' + code + '&activity=anchor')
         expect(other.locator('#assigned-prompt')).to_be_visible()

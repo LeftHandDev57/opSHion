@@ -135,7 +135,11 @@
   }
   function recordEntry(a, root) {
     var form = document.createElement('form'); form.className = 'data-form record-form';
-    var note = document.createElement('p'); note.className = 'fine'; note.textContent = 'Share any answers you choose. Leave a field blank to keep it unchanged. You can also just observe.'; form.appendChild(note);
+    var note = document.createElement('p'); note.className = 'fine';
+    note.textContent = a.requireAll
+      ? 'Complete every field to share your result. You can also just observe.'
+      : 'Share any answers you choose. Leave a field blank to keep it unchanged. You can also just observe.';
+    form.appendChild(note);
     a.fields.forEach(function (f) {
       if (f.afterAssign) {
         var prompt = document.createElement('p'); prompt.id = 'assigned-prompt'; prompt.className = 'assigned-prompt'; prompt.hidden = true; form.appendChild(prompt);
@@ -143,6 +147,10 @@
       }
       var label = document.createElement('label'); label.htmlFor = 'field-' + f.id; label.textContent = f.label + (f.unit && f.kind !== 'clock' ? ' · ' + f.unit : '');
       var input = formInput(f, (own() || {})[f.id]); if (f.afterAssign) input.disabled = assignment === undefined;
+      if (a.requireAll) {
+        input.required = true;
+        if (f.kind === 'choice') input.options[0].textContent = 'Choose';
+      }
       form.appendChild(label);
       if (a.kind === 'bundle') { var instruction = document.createElement('p'); instruction.className = 'fine'; instruction.textContent = f.prompt; form.appendChild(instruction); }
       form.appendChild(input);
