@@ -252,6 +252,41 @@ export const RECORD_TOPICS = Object.freeze({
         label: 'Time to the nearest tenth', unit: 'seconds' },
     ],
   }),
+
+  // Introduction to Stats Chapter 12 Investigate activities.
+  'stats-121-three-scoring-decks': recordTopic({
+    id: 'stats-121-three-scoring-decks', sections: ['12.1'], noun: 'trial', linked: true, requireAll: true,
+    question: 'Record one complete round for your class.',
+    fields: [
+      { id: 'a', kind: 'choice', label: 'A', options: ['2', '4', '6', '8', '10', '12'], ordered: false },
+      { id: 'b', kind: 'choice', label: 'B', options: ['5', '6', '7', '8', '9', '10'], ordered: false },
+      { id: 'c', kind: 'choice', label: 'C', options: ['7', '9', '11', '13', '15', '17'], ordered: false },
+    ],
+  }),
+  'stats-122-two-sources-of-variation': recordTopic({
+    id: 'stats-122-two-sources-of-variation', sections: ['12.2'], noun: 'trial', linked: true, requireAll: true,
+    question: 'Record one complete round for your class.',
+    fields: [
+      { id: 'b1', kind: 'choice', label: 'B1', options: ['11', '14', '17', '20'], ordered: false },
+      { id: 'b2', kind: 'choice', label: 'B2', options: ['15', '18', '21', '24'], ordered: false },
+      { id: 'b3', kind: 'choice', label: 'B3', options: ['20', '23', '26', '29'], ordered: false },
+    ],
+  }),
+  'stats-123-f-scores-under-one-model': recordTopic({
+    id: 'stats-123-f-scores-under-one-model', sections: ['12.3'], noun: 'trial', linked: true, requireAll: true,
+    question: 'Record one complete round for your class.',
+    fields: [
+      { id: 'f', kind: 'decimal', places: 4, label: 'F score', unit: 'F', min: 0, max: 10000 },
+    ],
+  }),
+  'stats-124-compare-two-deck-variances': recordTopic({
+    id: 'stats-124-compare-two-deck-variances', sections: ['12.4'], noun: 'trial', linked: true, requireAll: true,
+    question: 'Record one complete round for your class.',
+    fields: [
+      { id: 'copper', kind: 'choice', label: 'Copper', options: ['15', '18', '21', '24', '27', '30'], ordered: false },
+      { id: 'slate', kind: 'choice', label: 'Slate', options: ['18', '20', '22', '24', '26', '28'], ordered: false },
+    ],
+  }),
 });
 
 // 31 characters, no I, L or O (they read as 1 and 0).

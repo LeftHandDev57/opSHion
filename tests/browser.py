@@ -18,7 +18,7 @@ try:
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(base)
-        expect(page.locator('.activity')).to_have_count(49)
+        expect(page.locator('.activity')).to_have_count(53)
         page.locator('#start').click()
         page.locator('#qr svg').wait_for()
         link = page.locator('#share-link').input_value()
@@ -142,6 +142,10 @@ try:
             ('sticker-alignment', 's101-sticker-rounds'), ('tray-lanes', 's102-tray-lanes'),
             ('key-ring-pairs', 's103-key-rings'), ('pasta-mixes', 's104-pasta-mixes'),
             ('bookmark-mix', 's105-bookmark-mix'), ('sand-timer', 's106-sand-timer'),
+            ('three-scoring-decks', 'stats-121-three-scoring-decks'),
+            ('two-sources-of-variation', 'stats-122-two-sources-of-variation'),
+            ('f-scores-under-one-model', 'stats-123-f-scores-under-one-model'),
+            ('compare-two-deck-variances', 'stats-124-compare-two-deck-variances'),
         ):
             short.goto(base + '/?code=' + code + '&activity=' + alias)
             expect(short.locator('#activity-select')).to_have_value(topic)

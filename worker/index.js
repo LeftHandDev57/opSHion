@@ -39,12 +39,20 @@ const RECORD_TITLES = { alphabet: 'Alphabet stopwatch', sleep: 'School-day sleep
   's91-tv-weekend': 'TV and movie minutes on Saturday or Sunday', 's92-kit-orders': 'Snap-block kit orders', 's93-clip-ramp': 'Binder clips on a ramp', 's94-card-trade': 'Keep a card, trade a card',
   's101-sticker-rounds': 'Sticker Alignment', 's103-key-rings': 'Does the Key Ring Have a Tag?',
   's104-pasta-mixes': 'What Shapes Are in the Two Pasta Mixes?', 's105-bookmark-mix': 'Bookmarks From a Mixed Bag',
-  's106-sand-timer': 'Time a Sand Timer' };
+  's106-sand-timer': 'Time a Sand Timer',
+  'stats-121-three-scoring-decks': 'Three Scoring Decks',
+  'stats-122-two-sources-of-variation': 'Two Sources of Variation',
+  'stats-123-f-scores-under-one-model': 'F Scores Under One Model',
+  'stats-124-compare-two-deck-variances': 'Compare Two Deck Variances' };
 // The book's chapter 9 pages name their activity by its short name in the student QR link (`activity=tv-weekend`); the
 // record topic, which every write uses, keeps its section-prefixed id. An alias opens the right entry from that link.
 const ACTIVITY_ALIASES = { 's91-tv-weekend': ['tv-weekend'], 's92-kit-orders': ['kit-orders'], 's93-clip-ramp': ['clip-ramp'], 's94-card-trade': ['card-trade'],
   's101-sticker-rounds': ['sticker-alignment'], 's102-tray-lanes': ['tray-lanes'], 's103-key-rings': ['key-ring-pairs'],
-  's104-pasta-mixes': ['pasta-mixes'], 's105-bookmark-mix': ['bookmark-mix'], 's106-sand-timer': ['sand-timer'] };
+  's104-pasta-mixes': ['pasta-mixes'], 's105-bookmark-mix': ['bookmark-mix'], 's106-sand-timer': ['sand-timer'],
+  'stats-121-three-scoring-decks': ['three-scoring-decks'],
+  'stats-122-two-sources-of-variation': ['two-sources-of-variation'],
+  'stats-123-f-scores-under-one-model': ['f-scores-under-one-model'],
+  'stats-124-compare-two-deck-variances': ['compare-two-deck-variances'] };
 const aliases = id => ACTIVITY_ALIASES[id] ? { aliases: ACTIVITY_ALIASES[id] } : {};
 const scalar = t => ({ ...t, kind: 'value', title: VALUE_TITLES[t.id], label: t.unit, prompt: t.question, source: 'Class data' });
 const CATALOG = [

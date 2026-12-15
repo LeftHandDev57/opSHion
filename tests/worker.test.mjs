@@ -91,3 +91,19 @@ test('every textbook topic is available and assignment reveals only the assigned
   assert.equal((await call('classdata/records?code=' + code + '&topic=alphabet')).status, 403);
   env.DB.close();
 });
+
+
+test('a concurrent read cannot observe one field of an unfinished record', async () => {
+  const db = database();
+  try {
+    await db.prepare('CREATE TABLE batch_test (value INTEGER)').run();
+    await db.prepare('INSERT INTO batch_test VALUES (0), (0), (0)').run();
+    const writes = [1, 2, 3].map(id => db.prepare('UPDATE batch_test SET value = 2 WHERE rowid = ?').bind(id));
+    const commit = db.batch(writes);
+    const { results } = await db.prepare('SELECT value FROM batch_test ORDER BY rowid').all();
+    await commit;
+    assert.deepEqual(results.map(r => r.value), [2, 2, 2]);
+  } finally {
+    db.close();
+  }
+});

@@ -328,20 +328,29 @@ const assign = (env, code, topic, n, extra = {}) => call(env, "POST", "/assign",
 const vals = async (env, q, headers) => J(await call(env, "GET", "/values?" + q, { headers }));
 const recs = async (env, code, topic, headers) => J(await call(env, "GET", `/records?code=${code}&topic=${topic}`, { headers }));
 
+const chapter12 = [
+  ["stats-121-three-scoring-decks", "12.1", ["a:choice", "b:choice", "c:choice"]],
+  ["stats-122-two-sources-of-variation", "12.2", ["b1:choice", "b2:choice", "b3:choice"]],
+  ["stats-123-f-scores-under-one-model", "12.3", ["f:decimal"]],
+  ["stats-124-compare-two-deck-variances", "12.4", ["copper:choice", "slate:choice"]],
+];
+
 // registry: one topic per activity, carried across the sections that reuse its pool; chapter 5's three are untouched
 assert.deepEqual(Object.keys(RECORD_TOPICS), ["alphabet", "sleep", "anchor", "planes", "trip", "paidwork", "s91-tv-weekend", "s92-kit-orders", "s93-clip-ramp", "s94-card-trade",
-  "s101-sticker-rounds", "s103-key-rings", "s104-pasta-mixes", "s105-bookmark-mix", "s106-sand-timer"]);
+  "s101-sticker-rounds", "s103-key-rings", "s104-pasta-mixes", "s105-bookmark-mix", "s106-sand-timer", ...chapter12.map(([id]) => id)]);
 assert.deepEqual(Object.fromEntries(Object.values(RECORD_TOPICS).map(t => [t.id, t.sections])),
   { alphabet: ["1.2", "2.2"], sleep: ["1.3", "2.6"], anchor: ["1.4"], planes: ["2.1", "2.3"], trip: ["2.4", "2.5"], paidwork: ["7.3"],
     "s91-tv-weekend": ["9.1"], "s92-kit-orders": ["9.2"], "s93-clip-ramp": ["9.3"], "s94-card-trade": ["9.4"],
-    "s101-sticker-rounds": ["10.1"], "s103-key-rings": ["10.3"], "s104-pasta-mixes": ["10.4"], "s105-bookmark-mix": ["10.5"], "s106-sand-timer": ["10.6"] });
+    "s101-sticker-rounds": ["10.1"], "s103-key-rings": ["10.3"], "s104-pasta-mixes": ["10.4"], "s105-bookmark-mix": ["10.5"], "s106-sand-timer": ["10.6"],
+    ...Object.fromEntries(chapter12.map(([id, section]) => [id, [section]])) });
 assert.deepEqual(Object.fromEntries(Object.values(RECORD_TOPICS).map(t => [t.id, t.fields.map(f => `${f.id}:${f.kind}`)])), {
   alphabet: ["how:choice", "tries:int", "seconds:decimal"], sleep: ["wakes:choice", "sleepy:choice", "wake:clock", "hours:decimal", "weekend:clock"],
   anchor: ["trip:choice", "guess:int"], planes: ["metres:decimal"], trip: ["way:choice", "minutes:int"], paidwork: ["worked:choice"],
   "s91-tv-weekend": ["minutes:int"], "s92-kit-orders": ["blocks:int"], "s93-clip-ramp": ["result:choice"], "s94-card-trade": ["first:int", "second:int"],
   "s101-sticker-rounds": ["short1:int", "short2:int", "long1:int", "long2:int", "long3:int", "long4:int", "long5:int", "long6:int"],
   "s103-key-rings": ["shape:choice", "tag:choice"], "s104-pasta-mixes": ["mix:choice", "shape:choice"],
-  "s105-bookmark-mix": ["edge:choice", "print:choice"], "s106-sand-timer": ["seconds:decimal"] });
+  "s105-bookmark-mix": ["edge:choice", "print:choice"], "s106-sand-timer": ["seconds:decimal"],
+  ...Object.fromEntries(chapter12.map(([id, , fields]) => [id, fields])) });
 for (const t of Object.values(RECORD_TOPICS)) {
   assert.ok(Object.isFrozen(t) && Object.isFrozen(t.fields) && t.fields.every(Object.isFrozen), t.id);
   assert.equal(getTopic(t.id), null, `${t.id} is not also a chapter 5 topic`);
