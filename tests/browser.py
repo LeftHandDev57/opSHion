@@ -18,7 +18,7 @@ try:
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(base)
-        expect(page.locator('.activity')).to_have_count(53)
+        expect(page.locator('.activity')).to_have_count(59)
         page.locator('#start').click()
         page.locator('#qr svg').wait_for()
         link = page.locator('#share-link').input_value()
@@ -142,6 +142,9 @@ try:
             ('sticker-alignment', 's101-sticker-rounds'), ('tray-lanes', 's102-tray-lanes'),
             ('key-ring-pairs', 's103-key-rings'), ('pasta-mixes', 's104-pasta-mixes'),
             ('bookmark-mix', 's105-bookmark-mix'), ('sand-timer', 's106-sand-timer'),
+            ('score-card', 'stats-111-score-card'), ('plant-tag', 'stats-112-plant-tag'),
+            ('dial-calibration', 'stats-113-dial-calibration'), ('sample-size-and-r', 'stats-114-sample-size-and-r'),
+            ('predict-a-reading', 'stats-115-predict-a-reading'), ('one-point-changes-the-fit', 'stats-116-one-point-changes-the-fit'),
             ('three-scoring-decks', 'stats-121-three-scoring-decks'),
             ('two-sources-of-variation', 'stats-122-two-sources-of-variation'),
             ('f-scores-under-one-model', 'stats-123-f-scores-under-one-model'),

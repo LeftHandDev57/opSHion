@@ -104,6 +104,11 @@ const recordTopic = t => Object.freeze({
   fields: Object.freeze(t.fields.map(field)),
   ...(t.randomize ? { randomize: Object.freeze({ groups: Object.freeze(t.randomize.groups.map(g => Object.freeze({ ...g }))) }) } : {}),
 });
+const regressionCardTopic = (id, section, options) => recordTopic({
+  id, sections: [section], noun: 'card draw', linked: true, requireAll: true,
+  question: 'Record one physical draw for your class',
+  fields: [{ id: 'card', kind: 'choice', label: 'Card ID', options, ordered: false }],
+});
 export const RECORD_TOPICS = Object.freeze({
   alphabet: recordTopic({
     id: 'alphabet', sections: ['1.2', '2.2'], noun: 'alphabet run',
@@ -252,6 +257,14 @@ export const RECORD_TOPICS = Object.freeze({
         label: 'Time to the nearest tenth', unit: 'seconds' },
     ],
   }),
+
+  // Introduction to Stats Chapter 11 Investigate activities: one physical card draw per record.
+  'stats-111-score-card': regressionCardTopic('stats-111-score-card', '11.1', ['0', '1', '2', '3', '4', '5']),
+  'stats-112-plant-tag': regressionCardTopic('stats-112-plant-tag', '11.2', ['1', '2', '3', '4', '5', '6', '7', '8']),
+  'stats-113-dial-calibration': regressionCardTopic('stats-113-dial-calibration', '11.3', ['1', '2', '3', '4', '5', '6']),
+  'stats-114-sample-size-and-r': regressionCardTopic('stats-114-sample-size-and-r', '11.4', ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']),
+  'stats-115-predict-a-reading': regressionCardTopic('stats-115-predict-a-reading', '11.5', ['A', 'B', 'C', 'D', 'E', 'F']),
+  'stats-116-one-point-changes-the-fit': regressionCardTopic('stats-116-one-point-changes-the-fit', '11.6', ['A', 'B', 'C', 'D', 'E', 'F']),
 
   // Introduction to Stats Chapter 12 Investigate activities.
   'stats-121-three-scoring-decks': recordTopic({
